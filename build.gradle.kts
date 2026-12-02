@@ -1,12 +1,12 @@
 plugins {
-    kotlin("jvm") version "2.3.0"
+    kotlin("jvm") version "2.4.10"
     java
     application
 }
 
 java {
     toolchain {
-        languageVersion.set(org.gradle.jvm.toolchain.JavaLanguageVersion.of(23))
+        languageVersion.set(org.gradle.jvm.toolchain.JavaLanguageVersion.of(26))
     }
 }
 
@@ -18,8 +18,8 @@ sourceSets {
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
     compilerOptions {
-        // set the JVM target to Java 23
-        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.fromTarget("23"))
+        // set the JVM target to Java 26
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.fromTarget("26"))
     }
 }
 
