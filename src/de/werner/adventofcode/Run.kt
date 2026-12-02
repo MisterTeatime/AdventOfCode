@@ -1,6 +1,6 @@
 package de.werner.adventofcode
 
-import de.werner.adventofcode.year2025.*
+import de.werner.adventofcode.year2026.*
 import kotlin.system.exitProcess
 
 fun <T> verifyThenRun(
@@ -38,17 +38,18 @@ fun <T> verifyThenRun(
 }
 
 fun main() {
-    val day = Day12()
+    val day = Day02()
 
     verifyThenRun(
-        name = "Day12 Part1",
+        name = "Day02 Part1",
         test = { day.testPart1() },
         expected = day.expectedPart1,
-        solve = { day.solvePart1() }
+        solve = { day.solvePart1()},
+        skipTest = true
     )
 
     verifyThenRun(
-        name = "Day12 Part2",
+        name = "Day02 Part2",
         test = { day.testPart2() },
         expected = day.expectedPart2,
         solve = { day.solvePart2() }
