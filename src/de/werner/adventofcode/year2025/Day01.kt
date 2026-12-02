@@ -7,6 +7,9 @@ class Day01 {
     private val testInput = readInput("""2025\Day01_test""")
     private val input = readInput("""2025\Day01""")
 
+    val expectedPart1 = 3
+    val expectedPart2 = 6
+
     fun solvePart1(input: List<String> = this.input): Int = timing {
         val dial = Dial(50)
 
