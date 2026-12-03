@@ -21,7 +21,7 @@ typealias Graph = Map<String, List<String>>
 typealias Path = List<String>
 typealias Fold = Pair<Char, Int>
 
-data class Point2D (var x: Int, var y: Int) {
+data class Point2D (val x: Int, val y: Int) {
     constructor(pair: Pair<Int, Int>): this(pair.first, pair.second)
 
     operator fun plus(inc: Point2D) = Point2D(x + inc.x, y + inc.y)
