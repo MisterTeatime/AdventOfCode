@@ -69,7 +69,7 @@ fun <T> MutableList<T>.moveUp(item: T): Boolean {
     if (currentIndex == -1) return false
 
     val newIndex = currentIndex - 1
-    if (newIndex <= 0) return false
+    if (newIndex < 0) return false
 
     remove(item)
     add(newIndex, item)

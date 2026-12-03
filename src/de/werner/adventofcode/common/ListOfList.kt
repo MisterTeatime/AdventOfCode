@@ -59,7 +59,7 @@ fun <T> List<List<T>>.getNWSODiagonals(wordLength: Int): List<Triple<List<T>, Pa
             }
         }
         if (diagonal.size >= wordLength) {
-            sequences.add(Triple(diagonal, startRow to startCol, 1 to -1))
+            sequences.add(Triple(diagonal, startRow to startCol, 1 to 1))
         }
     }
 
