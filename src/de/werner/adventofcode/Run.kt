@@ -38,14 +38,14 @@ fun <T> verifyThenRun(
 }
 
 fun main() {
-    val day = Day04()
+    val day = Day06()
 
     verifyThenRun(
         name = "${day.name} Part1",
         test = { day.testPart1() },
         expected = day.expectedPart1,
         solve = { day.solvePart1()},
-        skipTest = true,
+        skipTest = false,
     )
 
     verifyThenRun(
@@ -53,6 +53,6 @@ fun main() {
         test = { day.testPart2() },
         expected = day.expectedPart2,
         solve = { day.solvePart2() },
-        skipTest = false,
+        skipTest = true,
     )
 }
