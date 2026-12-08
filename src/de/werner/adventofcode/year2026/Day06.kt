@@ -83,6 +83,18 @@ class Day06 {
         anchors: List<Pair<Int, Point2D>>
     ): Point2D
     {
+        val ids = anchors.map { it.first } + targetId
+
+        val transforms: List<(Point2D) -> Point2D> = listOf(
+            { p -> Point2D( p.x, p.y) },
+            { p -> Point2D( p.x, -p.y) },
+            { p -> Point2D( -p.x, p.y) },
+            { p -> Point2D( -p.x, -p.y) },
+            { p -> Point2D( p.y, p.x) },
+            { p -> Point2D( p.y, -p.x) },
+            { p -> Point2D( -p.y, p.x) },
+            { p -> Point2D( -p.y, -p.x) }
+        )
         val coordinates = mutableMapOf<Int, Point2D>()
 
         val cornerA = grid.entries.first { it.value.size == 2 }.key
@@ -97,19 +109,32 @@ class Day06 {
 
         val distancesB = distancesFrom(grid, cornerB)
 
-        for (anchor in anchors) {
-            val dA = distancesA.getValue(anchor.first)
-            val dB = distancesB.getValue(anchor.first)
+        for (id in ids) {
+            val dA = distancesA.getValue(id)
+            val dB = distancesB.getValue(id)
 
             val coords = Point2D(
                 (dA - dB + sideLength) / 2,
                 (dA + dB - sideLength) / 2
             )
 
-            coordinates[anchor.first] = coords
+            coordinates[id] = coords
         }
 
-        return Point2D(0,0)
+        // Apply transforms to find the correct orientation of the coordinates
+        val (firstAnchorId, firstAnchorTarget) = anchors.first()
+
+        for (transform in transforms) {
+            val offset = firstAnchorTarget -
+                    transform(coordinates.getValue(firstAnchorId))
+
+            if (anchors.all { (id, target) ->
+                transform(coordinates.getValue(id)) + offset == target
+                }) {
+                return transform(coordinates.getValue(targetId)) + offset
+            }
+        }
+        throw IllegalArgumentException("No valid transform found for the given anchors and targetId")
     }
 
     private fun distancesFrom(
