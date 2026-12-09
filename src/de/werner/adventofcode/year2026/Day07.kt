@@ -63,47 +63,64 @@ class Day07 {
     fun findPosition(
         target: String,
         descriptions: List<Pair<String, Description>>
-    ): Point2D? {
+    ): Point2D {
         val positions = mutableMapOf<String, Point2D>()
         val resolving = mutableSetOf<String>()
 
-        fun resolve(id: String): Point2D {
+        fun resolve(id: String): Point2D? {
             fun getDescriptions(id: String): List<Description> {
                 return descriptions.filter { it.first == id }.map { it.second }
             }
 
             positions[id]?.let { return it }
 
-            check(resolving.add(id)) {"Zyklische Abhängigkeit bei $id"}
+            if (!resolving.add(id)) return null
 
             try {
                 for (description in getDescriptions(id)) {
                     val position = when (description) {
                         is Description.Direct -> description.position
-                        is Description.Offset -> resolve(description.ref) + description.delta
+                        is Description.Offset -> resolve(description.ref)?.let { reference ->
+                            reference + description.delta
+                        }
                         is Description.Between -> {
                             val a = resolve(description.ref1)
                             val b = resolve(description.ref2)
-                            val sumX = a.x + b.x
-                            val sumY = a.y + b.y
 
-                            require(sumX % 2 == 0 && sumY % 2 == 0) {
-                                "Mittelpunkt von $id ist nicht ganzzahlig"
+                            if (a == null || b == null) {
+                                null
+                            } else {
+                                val sumX = a.x + b.x
+                                val sumY = a.y + b.y
+
+                                require(sumX % 2 == 0 && sumY % 2 == 0) {
+                                    "Mittelpunkt von $id ist nicht ganzzahlig"
+                                }
+                                Point2D(sumX / 2, sumY / 2)
                             }
-                            Point2D(sumX / 2, sumY / 2)
                         }
-                        is Description.Aim -> {}
-                    }
+                        is Description.Aim -> {
+                            val m = resolve(description.midpoint)
+                            val a = resolve(description.endpoint)
 
-                    positions[id] = position
-                    return position
+                            if (a == null || m == null) {
+                                null
+                            } else {
+                                m + (m - a)
+                            }
+                        }
+                    }
+                    if (position != null) {
+                        positions[id] = position
+                        return position
+                    }
                 }
+                return null
             } finally {
                 resolving.remove(id)
             }
         }
-        return resolve(target)
-        }
+        return resolve(target) ?: error("Position für $target konnte nicht gefunden werden")
     }
 
     sealed interface Description {
