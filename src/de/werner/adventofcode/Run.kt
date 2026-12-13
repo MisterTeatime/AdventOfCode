@@ -53,6 +53,6 @@ fun main() {
         test = { day.testPart2() },
         expected = day.expectedPart2,
         solve = { day.solvePart2() },
-        skipTest = true,
+        skipTest = false,
     )
 }
