@@ -38,7 +38,7 @@ fun <T> verifyThenRun(
 }
 
 fun main() {
-    val day = Day09()
+    val day = Day10()
 
     verifyThenRun(
         name = "${day.name} Part1",
