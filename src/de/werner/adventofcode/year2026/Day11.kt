@@ -81,7 +81,7 @@ class Day11 {
         var candidates = listOf(Interval(targetValue, targetValue))
 
         for ((operation, value, condition) in instructions.reversed()) {
-            val previousCandidates = mutableListOf<Interval>()
+            val previousCandidates = mutableListOf<Interval<BigInteger>>()
             val operand = BigInteger.valueOf(value)
 
             for (candidate in candidates) {
@@ -106,30 +106,15 @@ class Day11 {
                     }
                 }
             }
-            candidates = mergeIntervals(previousCandidates)
+            candidates = mergeIntervals(previousCandidates) { left, right -> left + BigInteger.ONE == right }
         }
         return candidates.fold(BigInteger.ZERO) { count, interval ->
             count + interval.end - interval.start + BigInteger.ONE
         }.longValueExact()
     }
 
-    private data class Interval(val start: BigInteger, val end: BigInteger)
-
-    private fun MutableList<Interval>.addIfValid(start: BigInteger, end: BigInteger) {
+    private fun MutableList<Interval<BigInteger>>.addIfValid(start: BigInteger, end: BigInteger) {
         if (start <= end) add(Interval(start, end))
-    }
-
-    private fun mergeIntervals(intervals: List<Interval>): List<Interval> {
-        val merged = mutableListOf<Interval>()
-        for (interval in intervals.sortedBy { it.start }) {
-            val last = merged.lastOrNull()
-            if (last != null && interval.start <= last.end + BigInteger.ONE) {
-                merged[merged.lastIndex] = Interval(last.start, maxOf(last.end, interval.end))
-            } else {
-                merged.add(interval)
-            }
-        }
-        return merged
     }
 
     enum class Operation {
